@@ -1,0 +1,40 @@
+# Source-of-truth research configuration. Do not infer missing original settings.
+paper_title: "AI-Based Intelligent Surveillance System Using V-JEPA 2 Temporal Behaviour Analysis"
+dataset:
+  primary_name: "CCTV Action Recognition Dataset"
+  expected_source_classes:
+    - fall
+    - grab
+    - gun
+    - hit
+    - kick
+    - lying down
+    - run
+    - sit
+    - stand
+    - sneak
+    - struggle
+    - throw
+    - walk
+  additional_training_dataset: "Kinetics-400 filtered subset"
+  label_mapping_verified: false  # original mapping not yet recovered
+  split_manifest_verified: false # original source-disjoint protocol not yet recovered
+model:
+  encoder: "facebook/vjepa2-vitl-fpc64-256"
+  clip_frames: 64
+  image_size: 256
+  embedding_dim: 1024
+  classifier_hidden_dim: 512
+  target_classes:
+    - normal
+    - fighting
+    - running
+    - loitering
+    - crowding
+    - weapon_display
+    - falling
+    - suspicious
+evaluation:
+  reproducibility_verified: false
+  reference_accuracy_percent: 86.8 # paper's published claim, NOT measured here
+  reference_macro_f1: 0.863        # paper's published claim, NOT measured here
