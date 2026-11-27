@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Research data / restricted source clips and annotations
+/data/raw/
+/data/processed/
+/data/splits/
+/data/external/
+/datasets/
+/checkpoints/
+/models/*.pt
+/models/*.pth
+/models/*.ckpt
+/models/*.safetensors
+*.onnx
+*.pth
+*.ckpt
+*.safetensors
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Generated outputs and embeddings (can contain sensitive or licensed information)
+/results/*
+!/results/.gitkeep
+/experiments/
+/embeddings/
+/wandb/
+/runs/
