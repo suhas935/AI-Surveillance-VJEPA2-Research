@@ -1,0 +1,3 @@
+# Phase 1 standard-library inventory does not require torch or video-decoding libraries.
+pytest>=7.4,<10
+pyyaml>=6.0,<7
