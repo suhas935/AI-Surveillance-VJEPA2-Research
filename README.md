@@ -4,6 +4,14 @@ Research-focused implementation for the accepted paper **“AI-Based Intelligent
 
 > **Reproducibility status: INITIAL SCAFFOLD.** This repository does not yet reproduce the reported accuracy, F1, tracking metrics, or integrated performance. Model training, trained weights, the source dataset split, and benchmark artifacts must be provided or regenerated and verified. Do not represent scaffold code as trained behaviour recognition.
 
+## Team onboarding — start here
+
+- [Team handover and GPU setup](docs/TEAM_HANDOVER.md)
+- [Phase 2 dataset preparation](docs/PHASE2_DATASET.md)
+- [Team progress and handoff template](docs/TEAM_PROGRESS.md)
+
+Phase 2 code is implemented; actual dataset verification and reviewed mapping/provenance are still required. GPU training is not yet implemented.
+
 ## Planned paper-aligned architecture
 
 - **Frame branch:** COCO-pretrained YOLOv8 -> DeepSORT with *appearance* association -> geometry-based rules.
@@ -46,7 +54,7 @@ The inventory scans video files, records relative paths, approximate parent-fold
 |---|---|
 | Paper-specific configuration | Initial metadata only |
 | Dataset inventory | Implemented; local execution required |
-| Split generation and label mapping | Pending original-protocol verification |
+| Split generation and label mapping | Implemented for reviewed inputs; original protocol and real data verification pending |
 | Frozen V-JEPA 2 feature extraction | Not implemented |
 | Trained eight-class MLP | Not implemented |
 | Real DeepSORT appearance tracking | Not implemented |
