@@ -40,3 +40,29 @@ The unit tests use a small fake model only to test parsing, class validation and
 ## Research reporting
 
 Report per-class precision, recall, AP/mAP, confusion matrix, confidence threshold, image resolution, dataset source/license, split method, checkpoint hash, hardware, and inference FPS. Include difficult conditions (small objects, partial occlusion, low light) and false-positive examples. Never report test-set tuning as independent evaluation.
+
+## Train a detector from your own licensed annotations
+
+The CCTV action-recognition clips are action labels, not automatically bounding-box annotations. They cannot be assumed to be YOLO detection labels. Prepare a separate dataset in Ultralytics YOLO detection format with bounding-box labels for both firearm and knife objects, plus representative hard negatives (phones, tools, toys, etc.). Keep train/validation/test videos disjoint.
+
+Example dataset YAML (paths must match your local dataset):
+
+~~~yaml
+path: data/weapon_detection
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: firearm
+  1: knife
+~~~
+
+Train on a suitable machine:
+
+~~~powershell
+python -m research.train_weapon_detector --data "data/weapon_detection/data.yaml" --base-model yolov8n.pt --epochs 100 --imgsz 640 --batch 4 --device 0
+~~~
+
+For CPU-only training use --device cpu; it will be substantially slower. The script checks that the dataset class list includes both target categories and verifies the resulting best.pt checkpoint. It does not manufacture labels or create a dataset for you. Review Ultralytics licensing and the chosen base-weight license before redistribution.
+
+After training, pass the resulting runs/weapon/firearm_knife_yolov8/weights/best.pt path to the inference command above. Evaluate only on the held-out test split and record the checkpoint hash and metrics.
