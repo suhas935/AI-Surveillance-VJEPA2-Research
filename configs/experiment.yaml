@@ -38,15 +38,3 @@ evaluation:
   reproducibility_verified: false
   reference_accuracy_percent: 86.8 # paper's published claim, NOT measured here
   reference_macro_f1: 0.863        # paper's published claim, NOT measured here
-
-weapon_detection:
-  enabled: false
-  task: "object_detection"
-  required_classes:
-    - firearm
-    - knife
-  weights: "checkpoints/weapon_detector.pt"
-  confidence_threshold: 0.35
-  nms_iou_threshold: 0.45
-  device: null
-  checkpoint_verified: false # Set true only after a trained checkpoint is supplied and evaluated.
