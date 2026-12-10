@@ -14,7 +14,7 @@ Phase 2 code is implemented; actual dataset verification and reviewed mapping/pr
 
 ## Planned paper-aligned architecture
 
-- **Frame branch:** COCO-pretrained YOLOv8 -> DeepSORT with *appearance* association -> geometry-based rules.
+- **Frame branch:** COCO-pretrained YOLOv8 for people/vehicles + a separate custom-trained YOLO weapon detector for firearms/knives -> DeepSORT with *appearance* association -> geometry-based rules.
 - **Clip branch:** 64 frames at 256×256 -> frozen `facebook/vjepa2-vitl-fpc64-256` -> mean-pooled 1024-d embeddings -> trained MLP (1024 -> 512 -> 8).
 - **Fusion:** classifier labels and calibrated probabilities + detector/tracker geometries -> cooldown alerts -> event database -> operator dashboard.
 - **Evaluation:** video-disjoint train/validation/test manifests; class-level precision/recall/F1; accuracy; mAP; MOTA/IDF1; alert precision/recall and false alerts/hour; FPS; ablations.
@@ -40,6 +40,10 @@ python -m research.dataset_inventory --root data/raw/cctv --output results/cctv_
 
 The inventory scans video files, records relative paths, approximate parent-folder source labels and file size. It does **not** assert that file names identify correct class labels or that source videos are independent; confirm labels and provenance before creating splits. It does not copy or redistribute any videos.
 
+## Weapon detection (added)
+
+A separate detection-only module is available for visible firearms and knives: see [weapon detection setup](docs/WEAPON_DETECTION.md). It requires an explicitly supplied custom YOLO checkpoint containing both classes. Standard COCO YOLO weights are not treated as a weapon detector. No trained weapon checkpoint is included yet, so real detections remain unavailable until a licensed dataset is prepared, a model is trained/evaluated, and the checkpoint is supplied. The unit tests validate interface behaviour only; they are not model-accuracy tests.
+
 ## Reproducibility and data handling
 
 - Do not commit datasets, source footage, model checkpoints, credentials, or generated embeddings.
@@ -60,6 +64,7 @@ The inventory scans video files, records relative paths, approximate parent-fold
 | Real DeepSORT appearance tracking | Not implemented |
 | YOLOv8 + rule fusion | Not implemented |
 | Dashboard and alert persistence | Not implemented |
+| Weapon detector inference module | Implemented; requires trained checkpoint and real-video evaluation |
 | Reproduced experimental results | Not verified |
 
 This repository is independent of the separate working surveillance demonstration repository.
