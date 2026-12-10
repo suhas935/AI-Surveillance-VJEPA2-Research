@@ -1,5 +1,0 @@
-# Optional runtime dependencies for custom YOLO weapon detection.
-# Install in addition to requirements-dev.txt. Use a compatible PyTorch build
-# for the target machine; see https://pytorch.org/get-started/locally/.
-ultralytics>=8.3,<9
-opencv-python>=4.9,<5
